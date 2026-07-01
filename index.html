@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Generate hilarious random stories with custom names — Silly Story Generator" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Silly Story Generator</title>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>📖 Silly Story Generator</h1>
+      <p class="subtitle">Enter a name, pick your units, and let chaos unfold.</p>
+    </header>
+
+    <main class="card glass">
+      <form id="story-form" class="form" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Leave blank for Bob"
+            autocomplete="name"
+            maxlength="40"
+          />
+        </div>
+
+        <fieldset class="units">
+          <legend>Unit system</legend>
+          <label class="radio">
+            <input type="radio" name="units" value="uk" checked />
+            <span>🇬🇧 UK — Stone &amp; Celsius</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="units" value="us" />
+            <span>🇺🇸 US — Pounds &amp; Fahrenheit</span>
+          </label>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary" id="generate-btn">
+          ✨ Generate Story
+        </button>
+      </form>
+
+      <section id="story-section" class="story-section hidden" aria-live="polite">
+        <div id="loader" class="loader hidden" aria-hidden="true">
+          <div class="spinner"></div>
+          <p>Cooking up something silly…</p>
+        </div>
+
+        <article id="story-card" class="story-card hidden">
+          <p id="story-text" class="story-text"></p>
+          <div class="story-actions">
+            <button type="button" class="btn btn-secondary" id="copy-btn">📋 Copy Story</button>
+            <button type="button" class="btn btn-primary" id="again-btn">🔄 Generate Another</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Inspired by the <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/Silly_story_generator" target="_blank" rel="noopener">MDN Silly Story Generator</a></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
